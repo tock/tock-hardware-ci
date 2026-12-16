@@ -17,6 +17,8 @@ class AnalyzeConsoleTest(OneshotTest):
             logging.error(f"Error during serial communication: {e}")
 
         logging.info(f"Captured output: {collected_output.decode('utf-8', errors='replace')}")
+        if b"had a fault" in collected_output:
+            raise AssertionError("Application faulted")
         self.analyze(collected_output)
         logging.info("Finished AnalyzeConsoleTest")
 
