@@ -14,6 +14,8 @@ class CHelloAndPrintfLong(AnalyzeConsoleTest):
         ])
 
     def analyze(self, output):
+        if b"had a fault" in output:
+            raise AssertionError("Application faulted")
         lines = output.decode(encoding="utf-8", errors="ignore").split("\n")
 
         messages = [
